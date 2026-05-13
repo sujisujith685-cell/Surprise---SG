@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For SG 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins;
+  background: linear-gradient(135deg,#ffd1dc,#ffe6f0,#fff0f5);
+  overflow:hidden;
+}
+
+/* LOCK SCREEN */
+#lock{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:linear-gradient(135deg,#ffb6c1,#ffe4ec);
+  text-align:center;
+}
+
+input{
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  text-align:center;
+}
+
+button{
+  margin-top:10px;
+  padding:10px 18px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+}
+
+/* APP */
+#app{
+  display:none;
+  height:100vh;
+}
+
+/* SLIDES */
+.slide{
+  display:none;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+  animation:fade 0.8s ease;
+}
+
+.active{
+  display:flex;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:scale(0.97);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+.card{
+  background:rgba(255,255,255,0.8);
+  padding:25px;
+  border-radius:25px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  max-width:340px;
+}
+
+img{
+  width:220px;
+  border-radius:20px;
+  margin-top:10px;
+}
+
+h1{
+  color:#ff4d88;
+}
+
+/* NAVIGATION */
+.nav{
+  position:fixed;
+  bottom:20px;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+
+.nav button{
+  width:120px;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  color:#ff4d88;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(100vh);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="lock">
+  <h1>💖 Enter Password</h1>
+  <input id="pass" type="password" placeholder="Hint: SG"/>
+  <button onclick="unlock()">Enter</button>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+
+  <!-- SLIDE 1 -->
+  <div class="slide active">
+    <div class="card">
+      <h1>Hey SG 💖</h1>
+      <p>Welcome to your little world ✨</p>
+
+      <!-- CHANGE IMAGE -->
+      <img src="images/dog1.gif">
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide">
+    <div class="card">
+      <h1>You matter 🐶</h1>
+      <p>This dog agrees too 😌💖</p>
+
+      <!-- CHANGE IMAGE -->
+      <img src="images/dog2.gif">
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide">
+    <div class="card">
+      <h1>Memories ✨</h1>
+      <p>Small moments, big feelings 💕</p>
+
+      <!-- CHANGE IMAGE -->
+      <img src="images/photo1.jpg">
+    </div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide">
+    <div class="card">
+      <h1>Do you feel it? 💖</h1>
+
+      <!-- CHANGE IMAGE -->
+      <img src="images/dog3.gif">
+    </div>
+  </div>
+
+  <!-- FINAL -->
+  <div class="slide">
+    <div class="card">
+      <h1>Open when you miss me 💌</h1>
+      <p>
+        You are my peace,<br>
+        my favorite thought,<br>
+        my soft place in chaos 💖
+      </p>
+
+      <!-- CHANGE IMAGE -->
+      <img src="images/photo2.jpg">
+    </div>
+  </div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a9c8f2.mp3?filename=soft-piano-ambient-112191.mp3">
+</audio>
+
+<!-- NAVIGATION -->
+<div class="nav" id="nav" style="display:none;">
+  <button onclick="prev()">⬅ Prev</button>
+  <button onclick="next()">Next ➝</button>
+</div>
+
+<script>
+
+let index = 0;
+const slides = document.getElementsByClassName("slide");
+
+function unlock(){
+  let p = document.getElementById("pass").value;
+
+  if(p === "SG"){
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("app").style.display = "block";
+    document.getElementById("nav").style.display = "flex";
+
+    document.getElementById("music").play();
+  }
+  else{
+    alert("Wrong Password 💔");
+  }
+}
+
+function show(i){
+  for(let s of slides){
+    s.classList.remove("active");
+  }
+
+  slides[i].classList.add("active");
+}
+
+function next(){
+  if(index < slides.length - 1){
+    index++;
+    show(index);
+  }
+}
+
+function prev(){
+  if(index > 0){
+    index--;
+    show(index);
+  }
+}
+
+/* FLOATING HEARTS */
+setInterval(()=>{
+  let h = document.createElement("div");
+
+  h.classList.add("heart");
+  h.innerHTML = "💗";
+
+  h.style.left = Math.random()*100 + "vw";
+
+  document.body.appendChild(h);
+
+  setTimeout(()=>{
+    h.remove();
+  },6000);
+
+},300);
+
+</script>
+
+</body>
+</html>
